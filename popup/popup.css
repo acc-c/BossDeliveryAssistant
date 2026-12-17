@@ -36,9 +36,3 @@ body {
 .btn:hover { background: #f3f6f8; }
 .btn.primary { background: #00b3a4; border-color: #00b3a4; color: #fff; }
 .btn.primary:hover { background: #009d97; }
-.version-status {
-  margin-top: 10px;
-  text-align: center;
-  font-size: 11px;
-  color: #b0b9c3;
-}
