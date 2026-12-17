@@ -1,0 +1,392 @@
+/* Boss直聘投递助手悬浮面板样式 */
+#bossAssistant-panel,
+#bossAssistant-panel * {
+  box-sizing: border-box;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+}
+
+#bossAssistant-panel {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  z-index: 2147483646;
+  width: 340px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+  border: 1px solid #e8edf2;
+  overflow: hidden;
+  color: #2c3e50;
+  font-size: 13px;
+}
+
+/* ===== Header ===== */
+.bossAssistant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #00b3a4, #009d97);
+  color: #fff;
+  cursor: move;
+  user-select: none;
+}
+.bossAssistant-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bossAssistant-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+.bossAssistant-title b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.bossAssistant-title small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.85;
+}
+.bossAssistant-header-btns {
+  display: flex;
+  gap: 6px;
+}
+.bossAssistant-icon-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bossAssistant-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* ===== Body ===== */
+.bossAssistant-body {
+  padding: 12px 14px 16px;
+  overflow-y: auto;
+}
+.bossAssistant-body::-webkit-scrollbar {
+  width: 6px;
+}
+.bossAssistant-body::-webkit-scrollbar-thumb {
+  background: #cdd6df;
+  border-radius: 3px;
+}
+
+.bossAssistant-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5a6b7b;
+  margin: 12px 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bossAssistant-section-title:first-child {
+  margin-top: 0;
+}
+
+.bossAssistant-tip {
+  display: block;
+  background: #fff7e6;
+  border: 1px solid #ffd591;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #d46b08;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.bossAssistant-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+.bossAssistant-grid-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.bossAssistant-ai-settings {
+  margin: 6px 0 10px;
+  padding: 9px;
+  border: 1px solid #d7ece9;
+  border-radius: 9px;
+  background: #f5fbfa;
+}
+.bossAssistant-ai-note {
+  margin-bottom: 7px;
+  color: #5a6b7b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.bossAssistant-field-full {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+.bossAssistant-ai-settings .bossAssistant-field {
+  margin-top: 7px;
+}
+.bossAssistant-ai-settings .bossAssistant-input,
+.bossAssistant-ai-settings .bossAssistant-textarea {
+  background: #fff;
+}
+.bossAssistant-ai-save {
+  width: 100%;
+  margin-top: 9px;
+  padding: 7px 9px;
+  border: 1px solid #00a99d;
+  border-radius: 7px;
+  background: #fff;
+  color: #008f85;
+  font-size: 12px;
+  cursor: pointer;
+}
+.bossAssistant-ai-save:hover {
+  background: #e9fbf8;
+}
+
+.bossAssistant-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bossAssistant-field label {
+  font-size: 11px;
+  color: #7a8a99;
+}
+
+.bossAssistant-input,
+.bossAssistant-textarea {
+  width: 100%;
+  border: 1px solid #dce3ea;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 13px;
+  color: #2c3e50;
+  background: #f8fafb;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+.bossAssistant-input:focus,
+.bossAssistant-textarea:focus {
+  border-color: #00b3a4;
+  background: #fff;
+}
+.bossAssistant-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* hide number spinners */
+.bossAssistant-input[type="number"]::-webkit-inner-spin-button,
+.bossAssistant-input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ===== Chips ===== */
+.bossAssistant-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bossAssistant-chip {
+  padding: 4px 10px;
+  border-radius: 14px;
+  border: 1px solid #dce3ea;
+  background: #f3f6f8;
+  color: #5a6b7b;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s;
+}
+.bossAssistant-chip:hover {
+  border-color: #00b3a4;
+}
+.bossAssistant-chip.active {
+  background: #00b3a4;
+  border-color: #00b3a4;
+  color: #fff;
+}
+
+/* ===== Checkboxes ===== */
+.bossAssistant-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.bossAssistant-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #5a6b7b;
+  cursor: pointer;
+}
+.bossAssistant-check input {
+  accent-color: #00b3a4;
+  cursor: pointer;
+}
+.bossAssistant-education-selector {
+  margin: 4px 0 8px;
+}
+.bossAssistant-education-label {
+  font-size: 11px;
+  color: #7a8a99;
+}
+.bossAssistant-education-options {
+  margin-top: 6px;
+}
+
+/* ===== Run button ===== */
+.bossAssistant-run-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: #00b3a4;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.05s;
+}
+.bossAssistant-run-btn:hover {
+  background: #009d97;
+}
+.bossAssistant-run-btn:active {
+  transform: scale(0.99);
+}
+.bossAssistant-run-btn.running {
+  background: #f04b4b;
+}
+.bossAssistant-run-btn.running:hover {
+  background: #d63c3c;
+}
+
+/* ===== Stats ===== */
+.bossAssistant-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.bossAssistant-stat {
+  background: #f3f6f8;
+  border-radius: 9px;
+  padding: 9px 4px;
+  text-align: center;
+}
+.bossAssistant-stat-val {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  color: #009d97;
+}
+.bossAssistant-stat-label {
+  display: block;
+  font-size: 11px;
+  color: #8a99a8;
+  margin-top: 2px;
+}
+
+/* ===== Log ===== */
+.bossAssistant-log {
+  margin-top: 8px;
+  background: #1e2a32;
+  border-radius: 9px;
+  padding: 8px 10px;
+  height: 130px;
+  overflow-y: auto;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.bossAssistant-log::-webkit-scrollbar {
+  width: 6px;
+}
+.bossAssistant-log::-webkit-scrollbar-thumb {
+  background: #3a4a55;
+  border-radius: 3px;
+}
+.bossAssistant-log-line {
+  color: #b8c5d0;
+  word-break: break-all;
+}
+.bossAssistant-log-line.info {
+  color: #6fc3ff;
+}
+.bossAssistant-log-line.success {
+  color: #5fd98a;
+}
+.bossAssistant-log-line.warn {
+  color: #ffc14d;
+}
+.bossAssistant-log-line.error {
+  color: #ff7a7a;
+}
+
+.bossAssistant-link-btn {
+  border: none;
+  background: none;
+  color: #00b3a4;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.bossAssistant-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ===== Mini icon ===== */
+#bossAssistant-mini {
+  position: fixed;
+  top: 120px;
+  right: 0;
+  z-index: 2147483646;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px 0 0 12px;
+  background: linear-gradient(135deg, #00b3a4, #009d97);
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: -2px 2px 12px rgba(0, 0, 0, 0.2);
+}
+#bossAssistant-mini:hover {
+  width: 50px;
+}
