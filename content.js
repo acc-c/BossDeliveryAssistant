@@ -315,10 +315,36 @@
     } catch (t) {}
     console.log("[Boss直聘投递助手]", t);
   }
+  function isRecruiterActivityTag(value) {
+    const tag = String(value || "")
+      .trim()
+      .replace(/\s+/g, "")
+      .replace(/^boss/i, "");
+    return (
+      n.slice(1).some((status) => status === tag) ||
+      /^(?:\d+(?:\.\d+)?分钟|\d+(?:\.\d+)?小时)前活跃$/.test(tag)
+    );
+  }
+  function isJobEducationTag(value) {
+    const tag = String(value || "").replace(/\s+/g, "");
+    return /学历不限|不限学历|无学历要求|博士|硕士|研究生|本科|学士|大专|专科|中专|中技|高中|初中/.test(
+      tag,
+    );
+  }
   function requestAiScreening(t) {
     return new Promise((e) => {
       try {
-        chrome.runtime.sendMessage({ type: "AI_SCREEN_JOB", job: t }, (n) => {
+        const { education: _education, ...jobForAi } = t;
+        const job = {
+          ...jobForAi,
+          cardTags: Array.isArray(t.cardTags)
+            ? t.cardTags.filter(
+                (tag) =>
+                  !isRecruiterActivityTag(tag) && !isJobEducationTag(tag),
+              )
+            : t.cardTags,
+        };
+        chrome.runtime.sendMessage({ type: "AI_SCREEN_JOB", job }, (n) => {
           if (chrome.runtime.lastError)
             return e({ ok: !1, error: chrome.runtime.lastError.message });
           e(n || { ok: !1, error: "AI 后台没有返回结果" });
@@ -1323,7 +1349,7 @@
                     const activity = w();
                     if (!S(activity, e)) {
                       (f(
-                        `✗ 跳过「${t.info.title}」：活跃度不符（${activity}，要求 ${(e.activityStatus || ["不限"]).join("/")}）`,
+                        `✗ 跳过「${t.info.title}」：本地活跃度筛选未通过（当前：${activity}，选择：${(e.activityStatus || ["不限"]).join("/")}）`,
                         "warn",
                       ),
                         await R({ skippedCount: 1 }));
